@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldBox Staň se Bohem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            background-color: #1a1a2e;
+            color: #e9ecef;
+        }
+
+        .pixel-font {
+            font-family: 'Press+Start+2P', cursive;
+        }
+
+        .card {
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="fixed w-full bg-slate-900/90 backdrop-blur-md p-4 z-50 border-b border-yellow-600">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="pixel-font text-yellow-500 text-sm">WorldBox</h1>
+            <div class="space-x-6 uppercase font-bold text-xs">
+                <a href="#home" class="hover:text-yellow-500">Úvod</a>
+                <a href="#races" class="hover:text-yellow-500">Rasy</a>
+                <a href="#powers" class="hover:text-yellow-500">Síly</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="h-screen flex flex-col justify-center items-center text-center px-4">
+        <h2 class="pixel-font text-4xl mb-6 text-white drop-shadow-lg">Simulátor Boha</h2>
+        <p class="max-w-2xl text-lg text-slate-300 italic">Vytvářej světy, zasévej život nebo vše znič jediným bleskem.
+            Osud civilizací je ve tvých rukou.</p>
+        <a href="#races"
+            class="mt-10 bg-yellow-600 hover:bg-yellow-500 text-white px-8 py-3 rounded-none pixel-font text-xs transition">Prozkoumat
+            rasy</a>
+    </section>
+
+    <section id="races" class="py-24 bg-slate-800">
+        <div class="container mx-auto px-4">
+            <h2 class="pixel-font text-2xl text-center mb-12">Civilizace</h2>
+            <div class="flex justify-center space-x-4 mb-12">
+                <button onclick="loadRace('humans')"
+                    class="p-4 border-2 border-blue-500 hover:bg-blue-500/20 transition">Lidé</button>
+                <button onclick="loadRace('orcs')"
+                    class="p-4 border-2 border-green-600 hover:bg-green-600/20 transition">Orkové</button>
+                <button onclick="loadRace('elves')"
+                    class="p-4 border-2 border-yellow-400 hover:bg-yellow-400/20 transition">Elfové</button>
+            </div>
+
+            <div id="race-detail"
+                class="max-w-xl mx-auto bg-slate-900 p-8 border-l-4 border-yellow-600 hidden shadow-2xl">
+                <h3 id="race-title" class="pixel-font text-xl mb-4"></h3>
+                <p id="race-desc" class="mb-4 text-slate-300 leading-relaxed"></p>
+                <div id="race-stats" class="text-yellow-500 font-mono font-bold"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="powers" class="py-24 container mx-auto px-4 text-center">
+        <h2 class="pixel-font text-2xl mb-12">Božské Síly</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="card bg-slate-800 p-6 rounded-lg">
+                <h4 class="font-bold my-2 uppercase">Blesk</h4>
+                <p class="text-sm text-slate-400">Trestající síla z nebe.</p>
+            </div>
+            <div class="card bg-slate-800 p-6 rounded-lg">
+                <h4 class="font-bold my-2 uppercase">Drak</h4>
+                <p class="text-sm text-slate-400">Létající zkáza pro města.</p>
+            </div>
+            <div class="card bg-slate-800 p-6 rounded-lg">
+                <h4 class="font-bold my-2 uppercase">Sopka</h4>
+                <p class="text-sm text-slate-400">Geologický chaos.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-10 text-center text-slate-500 border-t border-slate-800">
+        <p>&copy; 2026 WorldBox Fan Project</p>
+    </footer>
+
+    <script>
+        async function loadRace(raceKey) {
+            const detailBox = document.getElementById('race-detail');
+
+            try {
+                const response = await fetch(`api.php?race=${raceKey}`);
+                const data = await response.json();
+
+                if (data.error) {
+                    alert('Chyba: ' + data.error);
+                    return;
+                }
+
+                document.getElementById('race-title').innerText = data.title;
+                document.getElementById('race-desc').innerText = data.desc;
+                document.getElementById('race-stats').innerText = data.stats;
+
+                detailBox.classList.remove('hidden');
+                detailBox.style.borderColor = data.color.replace('bg-', '');
+                detailBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            } catch (error) {
+                console.error('Došlo k chybě při načítání:', error);
+            }
+        }
+    </script>
+</body>
+
+</html>

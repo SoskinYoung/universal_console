@@ -1,0 +1,20 @@
+{
+    "humans": {
+        "title": "Lidé",
+        "desc": "Nejvšestrannější rasa. Rychle staví města a expandují, ale jsou náchylní k vnitřním rozporům.",
+        "stats": "HP: 100 | Útok: 10 | Rychlost: Normální",
+        "color": "bg-blue-500"
+    },
+    "orcs": {
+        "title": "Orkové",
+        "desc": "Dominantní a agresivní válečníci. Mají bonus k regeneraci a ničí vše, co jim stojí v cestě.",
+        "stats": "HP: 150 | Útok: 25 | Rychlost: Pomalá",
+        "color": "bg-green-600"
+    },
+    "elves": {
+        "title": "Elfové",
+        "desc": "Žijí v souladu s přírodou. Jsou rychlí, dožívají se vysokého věku a zvířata na ně neútočí.",
+        "stats": "HP: 120 | Útok: 15 | Rychlost: Vysoká",
+        "color": "bg-yellow-400"
+    }
+}
